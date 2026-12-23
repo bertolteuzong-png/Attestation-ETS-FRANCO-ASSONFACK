@@ -136,17 +136,23 @@
       color: var(--muted);
       margin-top: 14px;
     }
+    [hidden] { display: none !important; }
+    button.btn { border: 0; font-family: inherit; cursor: pointer; }
+    .logo { width: 110px; height: 110px; border-radius: 8px; }
+    .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+    .photos img { width: 100%; height: 200px; object-fit: contain; background: var(--cream); border-radius: 8px; }
   </style>
 </head>
 <body>
   <div class="container">
-    <section class="card">
+    <section class="card etape" id="e1">
       <div class="header-row">
+        <img class="logo" src="icon-512.png" alt="Logo ETS FRANCO ASSONFACK" />
         <div class="brand">
           <h1>ETS FRANCO ASSONFACK</h1>
           <div class="slogan">La garantie du résultat</div>
         </div>
-        <span class="badge">Attestation vérifiée / Authentique</span>
+        <span class="badge" id="badge">Attestation vérifiée / Authentique</span>
       </div>
 
       <p><strong>Directeur Général :</strong> M. François ASSONFACK<br />
@@ -158,13 +164,17 @@
       <p>À travers son activité, ETS FRANCO ASSONFACK valorise le travail bien fait, le conseil, l’accompagnement et le respect des engagements. Son slogan, « La garantie du résultat », traduit sa volonté d’offrir des prestations fiables et de qualité.</p>
       <p>L’entreprise accorde également une place importante à la transmission du savoir-faire et à la formation professionnelle, notamment par l’encadrement d’apprentis dans ses métiers.</p>
 
+      <h2>Nos réalisations</h2>
+      <div class="photos"><a href="photo1.jpg" target="_blank"><img src="photo1.jpg" alt="Réalisation 1" /></a><a href="photo2.jpg" target="_blank"><img src="photo2.jpg" alt="Réalisation 2" /></a><a href="photo3.jpg" target="_blank"><img src="photo3.jpg" alt="Réalisation 3" /></a><a href="photo4.jpg" target="_blank"><img src="photo4.jpg" alt="Réalisation 4" /></a><a href="photo5.jpg" target="_blank"><img src="photo5.jpg" alt="Réalisation 5" /></a></div>
+
       <div class="contact-bar">
         <a class="btn btn-primary" href="tel:670086944">Appeler (670086944)</a>
         <a class="btn btn-secondary" href="tel:698685764">Appeler (698685764)</a>
       </div>
-    </section>
+      <div class="actions"><button type="button" class="btn btn-primary" onclick="etape(2)">Suivant</button></div>
+        </section>
 
-    <section class="card">
+    <section class="card etape" id="e2" hidden>
       <h2>Informations de l’apprenti</h2>
       <div class="meta-grid">
         <div class="meta-box">
@@ -192,17 +202,27 @@
           <div class="meta-value">Douala, le 21 décembre 2026</div>
         </div>
       </div>
+      <div class="actions"><button type="button" class="btn btn-secondary" onclick="etape(1)">Retour</button><button type="button" class="btn btn-primary" onclick="etape(3)">Suivant</button></div>
     </section>
 
-    <section class="card">
+    <section class="card etape" id="e3" hidden>
       <h2>Attestation officielle (PDF)</h2>
       <div class="actions">
         <a class="btn btn-primary" href="./Attestation-005-2026.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a>
         <a class="btn btn-secondary" href="./Attestation-005-2026.pdf" download="Attestation_NCHICHA_MAXIMUS_005_2026.pdf">Télécharger le PDF</a>
       </div>
       <iframe class="pdf-frame" src="./Attestation-005-2026.pdf" title="Attestation de fin de formation PDF"></iframe>
-      <p class="privacy">Mention de confidentialité : cette page sert exclusivement à vérifier l’authenticité de l’attestation délivrée par ETS FRANCO ASSONFACK.</p>
-    </section>
+      <p class="privacy">Mention de confidentialité : cette page sert exclusivement à vérifier l’authenticité de l’attestation délivrée par ETS FRANCO ASSONFACK. Les informations affichées sont personnelles. Toute copie ou diffusion sans l’accord de la personne concernée est interdite.</p>
+      <div class="actions"><button type="button" class="btn btn-secondary" onclick="etape(2)">Retour</button></div>
+        </section>
   </div>
+<script src="pdf-lib.min.js"></script>
+<script src="fontkit.umd.min.js"></script>
+<script src="qrcode.js"></script>
+<script src="pdf.js"></script>
+<script src="firebase-app-compat.js"></script>
+<script src="firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
