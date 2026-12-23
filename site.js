@@ -1,8 +1,8 @@
-function etape(n){[1,2,3].forEach(function(i){document.getElementById('e'+i).hidden=i!==n;});window.scrollTo(0,0);}
+function etape(n){[1,2,3].forEach(function(i){document.getElementById('e'+i).hidden=i!==n;});document.querySelectorAll('nav button').forEach(function(b,i){b.className=i===n-1?'on':'';});var s=document.getElementById('e'+n);if(n>1&&!s.querySelector('.badge')){var c=document.getElementById('badge').cloneNode(true);c.removeAttribute('id');s.prepend(c);}window.scrollTo(0,0);}
 (function(){
   var code=new URLSearchParams(location.search).get('c');
   if(!code)return; // accueil : attestation 005
-  var badge=document.getElementById('badge'),suite=document.querySelector('#e1 .btn-primary[onclick]');
+  var badge=document.getElementById('badge'),suite={set hidden(v){document.querySelectorAll('nav button').forEach(function(b,i){if(i)b.disabled=v;});}};
   var liens=document.querySelectorAll('#e3 .actions a'),cadre=document.querySelector('.pdf-frame');
   badge.textContent='Vérification en cours…';suite.hidden=true;
   liens.forEach(function(a){a.removeAttribute('href');a.removeAttribute('download');});cadre.removeAttribute('src');

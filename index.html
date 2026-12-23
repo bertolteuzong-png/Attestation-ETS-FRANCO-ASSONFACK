@@ -141,6 +141,24 @@
     .logo { width: 110px; height: 110px; border-radius: 8px; }
     .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
     .photos img { width: 100%; height: 200px; object-fit: contain; background: var(--cream); border-radius: 8px; }
+    body { background:#0f1747 linear-gradient(160deg,#0f1747,#5b2a9d 55%,#ff8a1f) fixed;min-height:100vh; }
+    .container { max-width: 560px; padding-bottom: 120px; }
+    .card { background:#fff;border:0;border-radius:22px;padding:18px;box-shadow:0 7px 0 #c9bdf0,0 16px 26px #0005; }
+    .btn { text-align: center; flex: 1; }
+    .btn-primary { background:linear-gradient(#ffa63d,#ee6408);color:#fff;border:0;border-radius:14px;box-shadow:0 5px 0 #a94303;font-weight:bold; }
+    .btn-secondary { background:linear-gradient(#6a45c4,#2a1c78);color:#fff;border:0;border-radius:14px;box-shadow:0 5px 0 #170f4a;font-weight:bold; }
+    .meta-box { background: #f4f1ff; border: 0; border-left: 5px solid #ee6408; border-radius: 14px; }
+    .badge { background: #12a85a; color: #fff; border: 0; }
+    body, h1, h2 { font-family: system-ui, sans-serif; }
+
+nav{position:fixed;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:540px;margin:auto;padding:0 10px;display:flex;gap:8px;z-index:9}
+nav button{flex:1;min-width:0;width:auto;margin:0;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;border-radius:18px;font:bold .72rem system-ui,sans-serif;color:#1b1650;background:linear-gradient(#fff,#dcd5f7);box-shadow:0 6px 0 #8d7ccc,0 12px 18px #0007;cursor:pointer}
+nav button.on{color:#fff;background:linear-gradient(#ffb04a,#f0660a);box-shadow:0 6px 0 #a94303,0 12px 18px #0007;transform:translateY(-6px)}
+nav button:disabled{opacity:.55}nav svg{width:24px;height:24px}
+    .mi { float: left; width: 40px; height: 40px; padding: 8px; margin-right: 12px; border-radius: 12px; background: linear-gradient(145deg,#ffb14a,#f0650a); color: #fff; }
+    .meta-box { overflow: hidden; }
+    .meta-value { overflow: hidden; }
+    .card > .badge { display: block; text-align: center; margin-bottom: 14px; }
   </style>
 </head>
 <body>
@@ -171,38 +189,36 @@
         <a class="btn btn-primary" href="tel:670086944">Appeler (670086944)</a>
         <a class="btn btn-secondary" href="tel:698685764">Appeler (698685764)</a>
       </div>
-      <div class="actions"><button type="button" class="btn btn-primary" onclick="etape(2)">Suivant</button></div>
         </section>
 
     <section class="card etape" id="e2" hidden>
       <h2>Informations de l’apprenti</h2>
       <div class="meta-grid">
         <div class="meta-box">
-          <div class="meta-label">Matricule / Référence</div>
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/></svg><div class="meta-label">Matricule / Référence</div>
           <div class="meta-value">N° 005/ETS-FA/2026</div>
         </div>
         <div class="meta-box">
-          <div class="meta-label">Apprenti</div>
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><div class="meta-label">Apprenti</div>
           <div class="meta-value">NCHICHA MAXIMUS MUKETI</div>
         </div>
         <div class="meta-box">
-          <div class="meta-label">Naissance</div>
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16v10H4zM4 15h16M12 11V7M12 3v1"/></svg><div class="meta-label">Naissance</div>
           <div class="meta-value">07 juillet 2002 à Baligham</div>
         </div>
         <div class="meta-box">
-          <div class="meta-label">Spécialité</div>
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-4-4l9-9"/></svg><div class="meta-label">Spécialité</div>
           <div class="meta-value">Ferronnerie d’art, chaudronnerie et menuiserie métallique</div>
         </div>
         <div class="meta-box">
-          <div class="meta-label">Période & durée</div>
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg><div class="meta-label">Période & durée</div>
           <div class="meta-value">22 Mai 2022 – 19 février 2026 (3 ans et 8 mois)</div>
         </div>
         <div class="meta-box">
-          <div class="meta-label">Délivrance</div>
+          <svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><div class="meta-label">Délivrance</div>
           <div class="meta-value">Douala, le 21 décembre 2026</div>
         </div>
       </div>
-      <div class="actions"><button type="button" class="btn btn-secondary" onclick="etape(1)">Retour</button><button type="button" class="btn btn-primary" onclick="etape(3)">Suivant</button></div>
     </section>
 
     <section class="card etape" id="e3" hidden>
@@ -213,9 +229,9 @@
       </div>
       <iframe class="pdf-frame" src="./Attestation-005-2026.pdf" title="Attestation de fin de formation PDF"></iframe>
       <p class="privacy">Mention de confidentialité : cette page sert exclusivement à vérifier l’authenticité de l’attestation délivrée par ETS FRANCO ASSONFACK. Les informations affichées sont personnelles. Toute copie ou diffusion sans l’accord de la personne concernée est interdite.</p>
-      <div class="actions"><button type="button" class="btn btn-secondary" onclick="etape(2)">Retour</button></div>
         </section>
   </div>
+<nav><button type="button" class="on" onclick="etape(1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span>Accueil</span></button><button type="button" onclick="etape(2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></svg><span>Apprenti</span></button><button type="button" onclick="etape(3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 14l2 2 4-4"/></svg><span>Attestation</span></button></nav>
 <script src="pdf-lib.min.js"></script>
 <script src="fontkit.umd.min.js"></script>
 <script src="qrcode.js"></script>
